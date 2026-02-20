@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>It’s For You Mam 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #ffc0cb;
+  text-align: center;
+  overflow-x: hidden;
+  color: white;
+}
+
+/* Pages */
+
+.page {
+  display: none;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+.active {
+  display: block;
+}
+
+/* Glowing Name */
+
+.glow {
+  font-size: 40px;
+  font-weight: bold;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px white; }
+  to { text-shadow: 0 0 25px white, 0 0 40px #ff69b4; }
+}
+
+p {
+  font-size: 18px;
+  max-width: 750px;
+  margin: 20px auto;
+  line-height: 1.7;
+}
+
+button {
+  margin-top: 30px;
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #ff69b4;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px white;
+}
+
+/* Floating Hearts */
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-100vh); }
+}
+
+/* Spotify Card */
+
+.song-card {
+  text-decoration: none;
+  color: white;
+}
+
+.card {
+  margin: 30px auto;
+  padding: 20px;
+  width: 280px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
+  transition: 0.4s;
+}
+
+.card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px white;
+}
+
+/* Bouquet */
+
+.flowers img {
+  width: 160px;
+  margin: 15px;
+  border-radius: 20px;
+  transition: 0.4s;
+}
+
+.flowers img:hover {
+  transform: scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <h1 class="glow">Surya 🌸</h1>
+  <p><strong>REMEMBER YOU HOLD MY WHOLE HEART</strong></p>
+  <p>
+    AND SUDDENLY YOU BECAME THE BEST PART OF ALL MY DAYS AND FOR THE FIRST TIME I UNDERSTOOD WHY POETS WROTE ABOUT LOVE.
+    EVERYTHING LED ME TO YOU.
+    JUST REMEMBER I'VE BUILT A PALACE FOR YOU IN MY HEART.
+  </p>
+  <button onclick="nextPage(2)">Love For You 💗</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h1>Just For You 💗</h1>
+  <p>This song reminds me of you… soft, beautiful and unforgettable 🌸</p>
+
+  <a href="https://open.spotify.com/track/4hRwKtnEaQYSrWWDztD8tr" target="_blank" class="song-card">
+    <div class="card">
+      <img src="https://i.scdn.co/image/ab67616d0000b273b6d4f8e6f8a1e9c6b4d5f7e3" width="250">
+      <p>🎵 Poove Sempoove</p>
+      <p style="font-size:14px;">Tap to open in Spotify 💕</p>
+    </div>
+  </a>
+
+  <button onclick="nextPage(3)">Finally For You 💐</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <h1>For The Most Beautiful Soul 💐</h1>
+  <p>You hold a large part in my heart mam 🌷</p>
+
+  <div class="flowers">
+    <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7" alt="Roses">
+    <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6" alt="Sunflower">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="Lilies">
+    <img src="https://images.unsplash.com/photo-1504198266285-165a8d0c1f7c" alt="Lavender">
+  </div>
+</div>
+
+<script>
+
+function nextPage(num) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + num).classList.add('active');
+}
+
+/* Floating Hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 800);
+
+</script>
+
+</body>
+  </html>
